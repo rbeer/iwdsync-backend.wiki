@@ -1,1 +1,1 @@
-Welcome to the iwdsync-backend wiki!
+- [Websocket API](https://github.com/rbeer/iwdsync-backend/wiki/Websocket-API)
