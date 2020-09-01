@@ -20,12 +20,9 @@ Send value of [player.getCurrentTime()](https://developers.google.com/youtube/if
 ##### CONTROL
 
 ```js
-⇧ { "type":"CONTROL", "action": <"PLAY", "PAUSE">}
+⇧ { "type":"CONTROL", "action": <"PLAY", "PAUSE", "SET_VIDEO">[, "videoId": String]}
 ```
-```js
-⇩ { "status": "ok" }
-```
-Send changes to the [player's state](https://developers.google.com/youtube/iframe_api_reference#getPlayerState) to server and relay to connected viewers. Valid values for `action` are `"PLAY"` and `"PAUSE"`.
+Send changes to the [player's state](https://developers.google.com/youtube/iframe_api_reference#getPlayerState) to server and relay to connected viewers. Valid values for `action` are `"PLAY"`, `"PAUSE"` and `"SET_VIDEO"`. The latter also expects a `videoId` field in the message.
 
 ---
 
@@ -42,6 +39,6 @@ Receives `HEARTBEAT` messages whenever caster updates `youtube_time`. Use the va
 
 ##### CONTROL
 ```js
-⇩ { "type":"CONTROL", "action": <"PLAY", "PAUSE">}
+⇩ { "type":"CONTROL", "action": <"PLAY", "PAUSE", "SET_VIDEO">[, "videoId": String]}
 ```
-Receives `CONTROL` messages sent by caster. Forward to [player.playVideo|pauseVideo](https://developers.google.com/youtube/iframe_api_reference#playVideo).
+Receives `CONTROL` messages sent by caster. Forward to [player.playVideo|pauseVideo](https://developers.google.com/youtube/iframe_api_reference#playVideo). `"SET_VIDEO"` messages ialso send the new `videoId`.
